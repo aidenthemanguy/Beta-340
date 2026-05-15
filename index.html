@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Five Maps That Explain the American Civil War</title>
+  <style>
+    :root {
+      --bg: #f3ead8;
+      --surface: rgba(255, 248, 235, 0.86);
+      --surface-strong: rgba(255, 248, 235, 0.96);
+      --text: #24170f;
+      --muted: #5d5146;
+      --gold: #b4762a;
+      --red: #7e2f28;
+      --blue: #1f4e5f;
+      --sage: #68735b;
+      --ink: #120d09;
+      --line: rgba(36, 23, 15, 0.16);
+      --shadow: 0 28px 70px rgba(59, 38, 22, 0.20);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 16%, rgba(180,118,42,0.18), transparent 30%),
+        radial-gradient(circle at 85% 12%, rgba(31,78,95,0.14), transparent 30%),
+        linear-gradient(135deg, #f8f0df 0%, #eadcc3 45%, #d9c5a3 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(36,23,15,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(36,23,15,0.045) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 96%);
+      z-index: 0;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--gold), var(--red));
+      z-index: 50;
+      box-shadow: 0 0 20px rgba(126,47,40,0.28);
+    }
+
+    nav {
+      position: fixed;
+      top: 50%;
+      left: 24px;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: rgba(255, 248, 235, 0.72);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 16px 45px rgba(59,38,22,0.18);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      border-radius: 16px;
+      transition: 0.25s ease;
+      white-space: nowrap;
+    }
+
+    nav a:hover, nav a.active {
+      color: #fff8eb;
+      background: var(--blue);
+    }
+
+    .slide {
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      align-items: center;
+      padding: 90px 6vw 70px 180px;
+      border-bottom: 1px solid rgba(36,23,15,0.10);
+    }
+
+    .hero {
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 46px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--red);
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 54px;
+      height: 1px;
+      background: var(--red);
+      box-shadow: 0 0 12px rgba(126,47,40,0.25);
+    }
+
+    h1, h2 {
+      margin: 0;
+      line-height: 0.95;
+      text-wrap: balance;
+    }
+
+    h1 {
+      font-size: clamp(56px, 8vw, 118px);
+      letter-spacing: -0.06em;
+      max-width: 980px;
+    }
+
+    h2 {
+      font-size: clamp(38px, 5vw, 78px);
+      letter-spacing: -0.045em;
+      max-width: 880px;
+    }
+
+    p {
+      font-size: clamp(18px, 1.55vw, 24px);
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .hero-card, .map-card, .source-card {
+      background: linear-gradient(135deg, rgba(255,248,235,0.94), rgba(232,214,184,0.76));
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-card {
+      padding: 20px;
+      transform: none;
+      border-radius: 36px 36px 10px 36px;
+    }
+
+    .hero-card img, .map-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .hero-card img {
+      height: 560px;
+      border-radius: 26px 26px 6px 26px;
+      filter: sepia(0.12) contrast(1.04) saturate(0.94);
+    }
+
+    .hero-note {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 18px;
+      font-family: Arial, sans-serif;
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .slide-grid {
+      display: grid;
+      grid-template-columns: minmax(470px, 1.08fr) minmax(0, 0.92fr);
+      align-items: center;
+      gap: 44px;
+      width: 100%;
+    }
+
+    .slide:nth-of-type(even) .slide-grid .reveal:first-child {
+      order: 2;
+    }
+
+    .slide:nth-of-type(even) .slide-grid .map-card {
+      padding: 16px;
+      transform: none;
+      border-radius: 10px 34px 34px 34px;
+    }
+
+    .number {
+      width: 70px;
+      height: 70px;
+      border: 1px solid rgba(31,78,95,0.42);
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      color: #fff8eb;
+      background: linear-gradient(135deg, var(--blue), var(--sage));
+      font-size: 23px;
+      margin-bottom: 22px;
+      box-shadow: 0 16px 34px rgba(31,78,95,0.20);
+    }
+
+    .map-card {
+      padding: 18px;
+      transform: perspective(900px) rotateY(-3deg);
+    }
+
+    .map-image {
+      height: min(62vh, 650px);
+      min-height: 420px;
+      border-radius: 6px 26px 26px 26px;
+      overflow: hidden;
+      background: #f8f0df;
+      position: relative;
+    }
+
+    .map-image.contain img {
+      object-fit: contain;
+      background: #f8f0df;
+    }
+
+    .caption {
+      padding: 16px 8px 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      font-family: Arial, sans-serif;
+      color: #6b5b4a;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .tagline {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      padding: 9px 12px;
+      border: 1px solid rgba(31,78,95,0.28);
+      border-radius: 999px;
+      background: rgba(31,78,95,0.08);
+    }
+
+    .pull-quote {
+      margin-top: 28px;
+      padding: 22px 24px;
+      border-left: 5px solid var(--red);
+      background: rgba(255,248,235,0.54);
+      color: #2f2118;
+      font-size: clamp(21px, 2.1vw, 32px);
+      line-height: 1.25;
+      max-width: 720px;
+      border-radius: 0 24px 24px 0;
+      box-shadow: 0 18px 42px rgba(59,38,22,0.10);
+    }
+
+    .sources {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .source-card {
+      padding: 36px;
+      margin-top: 28px;
+    }
+
+    .source-card p {
+      font-family: Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 950px;
+    }
+
+    .source-card a { color: #f2d991; }
+
+    .controls {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 45;
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: rgba(255,248,235,0.78);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 12px 16px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      font-family: Arial, sans-serif;
+      letter-spacing: 0.04em;
+      transition: 0.25s ease;
+      box-shadow: 0 12px 32px rgba(59,38,22,0.16);
+    }
+
+    button:hover {
+      background: var(--red);
+      color: #fff8eb;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      nav {
+        top: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: calc(100vw - 28px);
+        overflow-x: auto;
+        flex-direction: row;
+        justify-content: flex-start;
+        border-radius: 999px;
+      }
+      .hero, .slide-grid { grid-template-columns: 1fr; }
+      .slide:nth-of-type(even) .slide-grid .reveal:first-child,
+      .slide:nth-of-type(even) .slide-grid .map-card { order: initial; }
+      .hero-card { transform: none; }
+      .hero-card img { height: 360px; }
+      .map-card { transform: none; }
+      .slide { padding: 100px 5vw 60px; }
+    }
+
+    @media print {
+      nav, .controls, .progress { display: none; }
+      body { background: #111; }
+      .slide { min-height: 100vh; page-break-after: always; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <nav id="nav">
+    <a href="#title">Title</a>
+    <a href="#balance">Balance</a>
+    <a href="#slavery">Slavery</a>
+    <a href="#anaconda">Anaconda</a>
+    <a href="#battles">Battles</a>
+    <a href="#emancipation">Emancipation</a>
+    <a href="#sources">Sources</a>
+  </nav>
+
+  <section class="slide hero" id="title">
+    <div class="reveal">
+      <div class="eyebrow">Civil War Map Presentation</div>
+      <h1>Five Maps That Explain the American Civil War</h1>
+      <p>This presentation uses five maps from Vox’s “37 Maps That Explain the American Civil War” to show how geography, slavery, industry, military strategy, and emancipation shaped the conflict from its causes to its consequences.</p>
+      <div class="tagline">
+        <span class="tag">Causes</span>
+        <span class="tag">Strategy</span>
+        <span class="tag">Battles</span>
+        <span class="tag">Freedom</span>
+        <span class="tag">Legacy</span>
+      </div>
+    </div>
+    <div class="hero-card reveal">
+      <img src="https://platform.vox.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/2511956/US_Slave_Free_1789-1861.0.gif?crop=0%2C0%2C100%2C100&quality=90&strip=all&w=2400" alt="Animated map showing the balance between slave states and free states" />
+      <div class="hero-note">
+        <span>Interactive web presentation</span>
+        <span>Use arrow keys or scroll</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="balance">
+    <div class="slide-grid">
+      <div class="reveal">
+        <div class="number">01</div>
+        <div class="eyebrow">Map Title</div>
+        <h2>The Delicate Balance of Power Between Free and Slave States</h2>
+        <p>This map shows how the United States tried to maintain a political balance between free states and slave states before the Civil War. As the country expanded westward, that balance became increasingly unstable because every new territory raised the question of whether slavery would be allowed there.</p>
+        <div class="pull-quote">The map makes the road to war look less like one sudden event and more like a long political fracture widening across the continent.</div>
+      </div>
+      <div class="map-card reveal">
+        <div class="map-image contain"><img src="https://platform.vox.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/2511956/US_Slave_Free_1789-1861.0.gif?crop=0%2C0%2C100%2C100&quality=90&strip=all&w=2400" alt="Map of free states and slave states from 1789 to 1861" /></div>
+        <div class="caption"><span>Shows the shifting free-state/slave-state balance from 1789 to 1861.</span><span>Source: Vox / Golbez</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slavery">
+    <div class="slide-grid">
+      <div class="reveal">
+        <div class="number">02</div>
+        <div class="eyebrow">Map Title</div>
+        <h2>The Cotton Boom Stimulated Demand for Slaves</h2>
+        <p>This map compares the concentration of enslaved people in 1790 and 1860, showing how slavery expanded deeper into the South as cotton agriculture grew. It demonstrates that slavery was not fading away before the Civil War; instead, it was becoming more geographically entrenched and economically central to the Southern plantation system.</p>
+        <div class="pull-quote">The darker regions reveal how the cotton economy transformed slavery into the core of Southern wealth and political power.</div>
+      </div>
+      <div class="map-card reveal">
+        <div class="map-image contain"><img src="https://platform.vox.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/782300/map_20slave_20growth.0.jpg?crop=0%2C0%2C100%2C100&quality=90&strip=all&w=2400" alt="Map comparing enslaved population concentrations in 1790 and 1860" /></div>
+        <div class="caption"><span>Compares local enslaved populations in 1790 and 1860.</span><span>Source: Vox / James McPherson</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="anaconda">
+    <div class="slide-grid">
+      <div class="reveal">
+        <div class="number">03</div>
+        <div class="eyebrow">Map Title</div>
+        <h2>The “Anaconda Plan” to Strangle the Confederacy</h2>
+        <p>This map represents the Union strategy of blockading Southern ports and using control of the Mississippi River to squeeze the Confederacy economically. The image matters because it shows that the Civil War was not only fought through battles, but also through supply lines, naval power, trade, and geography.</p>
+        <div class="pull-quote">The snake visual turns military strategy into a clear metaphor: surround the Confederacy, isolate it, and slowly crush its ability to continue the war.</div>
+      </div>
+      <div class="map-card reveal">
+        <div class="map-image"><img src="https://platform.vox.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/782674/Scott-anaconda.0.jpg?crop=0%2C0%2C100%2C100&quality=90&strip=all&w=2400" alt="Scott's Great Snake cartoon map of the Anaconda Plan" /></div>
+        <div class="caption"><span>Illustrates the Union blockade and pressure on Confederate territory.</span><span>Source: Vox / Library of Congress</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="battles">
+    <div class="slide-grid">
+      <div class="reveal">
+        <div class="number">04</div>
+        <div class="eyebrow">Map Title</div>
+        <h2>Civil War Battles in One Map</h2>
+        <p>This map gives a broad overview of major Civil War campaigns, especially the contrast between the famous Eastern theater and the larger Western campaigns. It shows that Union victory depended heavily on movement through the Mississippi River region, Tennessee, Georgia, and the Carolinas, not only on the battles near Washington and Richmond.</p>
+        <div class="pull-quote">The map makes the war feel continental in scale, with victory coming from pressure across multiple regions at once.</div>
+      </div>
+      <div class="map-card reveal">
+        <div class="map-image contain"><img src="https://platform.vox.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/3597242/ACW01.0.gif?crop=0%2C0%2C100%2C100&quality=90&strip=all&w=2400" alt="Map of principal Civil War campaigns in the southeastern United States" /></div>
+        <div class="caption"><span>Shows major campaigns and directions of movement during the war.</span><span>Source: Vox / U.S. Military Academy</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="emancipation">
+    <div class="slide-grid">
+      <div class="reveal">
+        <div class="number">05</div>
+        <div class="eyebrow">Map Title</div>
+        <h2>Lincoln Signs the Emancipation Proclamation</h2>
+        <p>This map shows where the Emancipation Proclamation applied and where it did not, separating Confederate-controlled areas from border states and Union-held exceptions. It reveals that emancipation was both a moral turning point and a wartime strategy designed to weaken the Confederacy by targeting the labor system that supported it.</p>
+        <div class="pull-quote">The map helps explain why the Proclamation was powerful but also limited until the Thirteenth Amendment ended slavery everywhere in the United States.</div>
+      </div>
+      <div class="map-card reveal">
+        <div class="map-image contain"><img src="https://platform.vox.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/3596664/emancipation.0.png?crop=0%2C0%2C100%2C100&quality=90&strip=all&w=2400" alt="Map showing where the Emancipation Proclamation applied" /></div>
+        <div class="caption"><span>Highlights areas affected and exempted by the Emancipation Proclamation.</span><span>Source: Vox / SFGiants</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="sources">
+    <div class="sources reveal">
+      <div class="eyebrow">Credits and Resources</div>
+      <h2>Works Used</h2>
+      <div class="source-card">
+        <p><strong>Primary article:</strong> Timothy B. Lee and Matthew Yglesias, “37 Maps That Explain the American Civil War,” Vox, April 14, 2015.</p>
+        <p><strong>Maps used:</strong> “The Delicate Balance of Power Between Free and Slave States,” “The Cotton Boom Stimulated Demand for Slaves,” “The ‘Anaconda Plan’ to Strangle the Confederacy,” “Civil War Battles in One Map,” and “Lincoln Signs the Emancipation Proclamation.”</p>
+        <p><strong>Image credits listed by Vox:</strong> Golbez, James McPherson, Library of Congress, U.S. Military Academy, and SFGiants. The presentation’s descriptions are original summaries based on the article’s explanations.</p>
+        <p><strong>Website note:</strong> This page is designed like a slide presentation. It can be submitted as a website, opened locally as an HTML file, or uploaded to GitHub Pages.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button id="prev">← Previous</button>
+    <button id="next">Next →</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const links = Array.from(document.querySelectorAll('nav a'));
+    const progress = document.getElementById('progress');
+
+    function currentSlideIndex() {
+      let index = 0;
+      const midpoint = window.scrollY + window.innerHeight / 2;
+      slides.forEach((slide, i) => {
+        if (slide.offsetTop <= midpoint) index = i;
+      });
+      return index;
+    }
+
+    function goToSlide(index) {
+      const safeIndex = Math.max(0, Math.min(slides.length - 1, index));
+      slides[safeIndex].scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function updateUI() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const amount = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      progress.style.width = amount + '%';
+
+      const active = currentSlideIndex();
+      links.forEach((link, i) => link.classList.toggle('active', i === active));
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    document.getElementById('next').addEventListener('click', () => goToSlide(currentSlideIndex() + 1));
+    document.getElementById('prev').addEventListener('click', () => goToSlide(currentSlideIndex() - 1));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === 'PageDown') goToSlide(currentSlideIndex() + 1);
+      if (event.key === 'ArrowLeft' || event.key === 'PageUp') goToSlide(currentSlideIndex() - 1);
+      if (event.key === 'Home') goToSlide(0);
+      if (event.key === 'End') goToSlide(slides.length - 1);
+    });
+
+    window.addEventListener('scroll', updateUI, { passive: true });
+    window.addEventListener('resize', updateUI);
+    updateUI();
+  </script>
+</body>
+</html>
